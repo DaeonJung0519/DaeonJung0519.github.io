@@ -1,5 +1,955 @@
-<html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>정다언 | Personal Website</title>
+  <style>
+    :root {
+      --primary: #f54e00;
+      --primary-active: #d04200;
+      --ink: #26251e;
+      --body: #5a5852;
+      --muted: #807d72;
+      --muted-soft: #a09c92;
+      --hairline: #e6e5e0;
+      --hairline-soft: #efeee8;
+      --hairline-strong: #cfcdc4;
+      --canvas: #f7f7f4;
+      --canvas-soft: #fafaf7;
+      --surface-card: #ffffff;
+      --surface-strong: #e6e5e0;
+      --on-primary: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--ink);
+    }
+
+    a:focus,
+    button:focus {
+      outline: 3px solid rgba(245, 78, 0, 0.25);
+      outline-offset: 3px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 247, 244, 0.96);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    nav {
+      min-height: 64px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .site-name {
+      margin: 0;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    section:last-child {
+      border-bottom: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      max-width: 760px;
+      font-size: clamp(40px, 8vw, 72px);
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 36px);
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--body);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.55fr);
+      align-items: center;
+      gap: 48px;
+      min-height: calc(100vh - 64px);
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 18px;
+      color: var(--body);
+    }
+
+    .eyebrow,
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      border-radius: 9999px;
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+
+    .eyebrow {
+      margin-bottom: 20px;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .profile-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--hairline);
+      display: block;
+    }
+
+    .profile-card {
+      margin: 0;
+      justify-self: end;
+      width: min(100%, 340px);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      background: var(--surface-card);
+    }
+
+    .profile-card figcaption {
+      padding: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .profile-card strong {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .profile-card span:last-child {
+      color: var(--body);
+    }
+
+    .button {
+      display: inline-block;
+      min-height: 40px;
+      padding: 13px 18px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      border: 1px solid var(--primary);
+    }
+
+    .button:hover {
+      background: var(--primary-active);
+      border-color: var(--primary-active);
+    }
+
+    .button.secondary {
+      background: var(--surface-card);
+      color: var(--ink);
+      border-color: var(--hairline-strong);
+    }
+
+    .button.secondary:hover {
+      background: var(--canvas-soft);
+      border-color: var(--ink);
+    }
+
+    .button.download {
+      min-height: 44px;
+      padding: 15px 20px;
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+
+    .button.download:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .section-header p {
+      margin-top: 12px;
+    }
+
+    .intro-meta,
+    .tag-list,
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .intro-meta {
+      margin-top: 24px;
+    }
+
+    .tag-list {
+      margin-top: 20px;
+    }
+
+    .intro-meta li,
+    .tag-list li {
+      border: 1px solid var(--hairline);
+      border-radius: 9999px;
+      background: var(--surface-card);
+      color: var(--body);
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 6px 10px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .item {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .item .badge {
+      margin-bottom: 16px;
+    }
+
+    .project-card {
+      display: grid;
+      gap: 24px;
+    }
+
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .project-media {
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      background: var(--canvas-soft);
+    }
+
+    .project-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .project-media figcaption {
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .project-note {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-links {
+      margin-top: 20px;
+    }
+
+    .algorithm-board {
+      display: grid;
+      gap: 8px;
+      padding: 16px;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      background: var(--canvas-soft);
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .algorithm-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .algorithm-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .algorithm-row span:last-child {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .resume-panel,
+    .contact-panel,
+    .ai-panel {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .resume-list {
+      margin: 0 0 24px;
+      padding-left: 20px;
+      color: var(--body);
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .detail-list dt {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .detail-list dd {
+      margin: 4px 0 0;
+      color: var(--body);
+    }
+
+    .resume-list strong {
+      color: var(--ink);
+    }
+
+    .course-list {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .course-list li {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .course-list strong {
+      display: block;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .course-list span {
+      color: var(--body);
+    }
+
+    .contact-panel p:last-child,
+    .ai-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prompt-log {
+      display: grid;
+      gap: 12px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style-position: inside;
+    }
+
+    .prompt-log li {
+      color: var(--body);
+    }
+
+    .prompt-log details {
+      margin-top: 8px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      background: var(--canvas-soft);
+    }
+
+    .prompt-log summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .prompt-log summary:hover {
+      color: var(--primary);
+    }
+
+    .prompt-log pre {
+      margin: 0;
+      padding: 16px;
+      border-top: 1px solid var(--hairline);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--body);
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      text-align: center;
+      color: var(--body);
+      font-size: 14px;
+      border-top: 1px solid var(--hairline-soft);
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        min-height: auto;
+        padding: 16px 20px;
+        align-items: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 32px;
+      }
+
+      .profile-card {
+        justify-self: start;
+        width: min(100%, 320px);
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-layout {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
 <body>
-  <h1>Test</h1>
+  <header>
+    <nav aria-label="Main navigation">
+      <p class="site-name">정다언</p>
+      <ul class="nav-links">
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#resume">CV</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#ai-usage">AI Usage</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="intro">
+      <div>
+        <span class="eyebrow">Personal Website</span>
+        <h1>Hello, I am 정다언.</h1>
+        <p>
+          I am an undergraduate Computer Science student interested in problem
+          solving, software development, and learning CS fundamentals.
+        </p>
+        <ul class="intro-meta" aria-label="Profile summary">
+          <li>Computer Science</li>
+          <li>Problem Solving</li>
+          <li>Software Development</li>
+        </ul>
+        <div class="button-row">
+          <a class="button" href="#contact">Contact Me</a>
+          <a class="button secondary" href="#projects">View Projects</a>
+        </div>
+      </div>
+      <figure class="profile-card">
+        <img class="profile-photo" src="assets/profile.png" alt="Profile photo of 정다언">
+        <figcaption>
+          <span class="badge">Profile</span>
+          <strong>정다언</strong>
+          <span>Computer Science undergraduate student</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="about">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <p>
+          I am studying Computer Science and building a foundation in algorithms,
+          data structures, programming, and practical software development.
+        </p>
+      </div>
+      <div class="content-grid">
+        <article class="item">
+          <span class="badge">Focus</span>
+          <h3>Problem solving and CS fundamentals</h3>
+          <p>I am interested in learning core CS topics and applying them through small projects.</p>
+        </article>
+        <article class="item">
+          <span class="badge">Tools</span>
+          <h3>Programming and analysis</h3>
+          <p>I use Python, Java, C++, Git, HTML/CSS, and Jupyter Notebook for study and projects.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2>Projects / Activities</h2>
+        <p>Selected class and personal projects. Details will be refined later.</p>
+      </div>
+      <div class="content-grid">
+        <article class="item project-card">
+          <div class="project-layout">
+            <div>
+              <span class="badge">Data Analysis</span>
+              <h3>University Community Keyword Statistics Analysis</h3>
+              <p>
+                Analyzed university community text data and summarized aggregate
+                keyword statistics related to harmful or hateful expressions.
+              </p>
+              <p class="project-note">
+                Only aggregate and statistical visuals are shown here. Raw scraped
+                text and private data are not displayed.
+              </p>
+              <ul class="tag-list" aria-label="Project technologies">
+                <li>Python</li>
+                <li>Crawling</li>
+                <li>Data Analysis</li>
+                <li>Visualization</li>
+              </ul>
+            </div>
+            <figure class="project-media">
+              <img src="assets/community_analysis/Category_Distribution_by_Severity.png" alt="Aggregate category distribution by severity chart">
+              <figcaption>Aggregate chart from the community analysis project.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="item project-card">
+          <div class="project-layout">
+            <div>
+              <span class="badge">Optimization</span>
+              <h3>Timetable Optimization Project</h3>
+              <p>
+                Built a timetable generation project that searches for better
+                schedules under constraints such as credits, required courses,
+                and time conflicts.
+              </p>
+              <p class="project-note">
+                Multiple algorithmic approaches were compared, such as greedy
+                and dynamic programming.
+              </p>
+              <ul class="tag-list" aria-label="Project technologies">
+                <li>Algorithms</li>
+                <li>Greedy</li>
+                <li>Dynamic Programming</li>
+                <li>Jupyter Notebook</li>
+              </ul>
+              <div class="project-links">
+                <a class="button secondary" href="assets/timetable/timetable.ipynb">Open Notebook</a>
+              </div>
+            </div>
+            <div class="algorithm-board" aria-label="Timetable optimization constraints">
+              <div class="algorithm-row"><span>credits</span><span>constraint</span></div>
+              <div class="algorithm-row"><span>required courses</span><span>filter</span></div>
+              <div class="algorithm-row"><span>time conflicts</span><span>check</span></div>
+              <div class="algorithm-row"><span>schedule quality</span><span>compare</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="section-header">
+        <h2>CV / Resume</h2>
+        <p>This CV will continue to grow and be refined as my experience, projects, and skills develop.</p>
+      </div>
+      <div class="resume-panel">
+        <dl class="detail-list">
+          <div>
+            <dt>Education</dt>
+            <dd>Undergraduate student, Computer Science</dd>
+          </div>
+          <div>
+            <dt>Skills</dt>
+            <dd>Python, Java, C++, Problem Solving, Algorithms, Data Structures, Git, HTML/CSS, Jupyter Notebook, Web Crawling, Data Analysis</dd>
+          </div>
+          <div>
+            <dt>Experience / Activities</dt>
+            <dd>
+              <ul class="resume-list">
+                <li>Competitive programming and problem-solving practice</li>
+                <li>University community keyword statistics analysis project</li>
+                <li>Timetable optimization project</li>
+                <li>Building this GitHub Pages website</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+        <a class="button download" href="assets/cv.pdf">Open CV</a>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="section-header">
+        <h2>Courses I Plan to Take</h2>
+      </div>
+      <ul class="course-list">
+        <li>
+          <strong>컴퓨터구조</strong>
+          <span>Computer Architecture</span>
+        </li>
+        <li>
+          <strong>알고리즘</strong>
+          <span>Algorithms</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact</h2>
+      </div>
+      <div class="contact-panel">
+        <p>Email: daun0519son@snu.ac.kr</p>
+        <p>GitHub: github.com/DaeonJung0519</p>
+      </div>
+    </section>
+
+    <section id="ai-usage">
+      <div class="section-header">
+        <h2>AI Usage</h2>
+      </div>
+      <div class="ai-panel">
+        <p><strong>Tool used:</strong> Codex</p>
+        <p>
+          <strong>Short explanation:</strong> I used Codex step by step to build,
+          style, customize, and review this GitHub Pages website.
+        </p>
+        <h3>Prompt Log</h3>
+        <ol class="prompt-log">
+            <details>
+              <summary>Log 1</summary>
+              <pre><code>You are working in the root of my GitHub Pages repository.
+please answer it in korean.
+
+Goal:
+Complete Problem 2 by creating a simple draft personal website structure.
+
+This is only a draft. Detailed personal content will be customized later in Problem 4.
+For now, use short placeholders where needed.
+
+Rules:
+- Use index.html as the main entry file.
+- Keep the site compatible with GitHub Pages.
+- Do not use a backend.
+- Do not use paid external APIs.
+- Do not fetch remote images or external assets.
+- Use relative paths only.
+- Keep the design simple, responsive, and accessible.
+
+Assets:
+- Use assets/profile.jpg or assets/profile.png as the profile image if it exists.
+- Link assets/cv.pdf from the CV / Resume section if it exists.
+- If either asset is missing, use a clean placeholder and tell me what file I need to add.
+
+Update index.html to include:
+- Hero / intro section
+- About Me section with placeholder text
+- CV / Resume section with a button linking to assets/cv.pdf
+- Projects or Activities section with two placeholder items
+- Contact section with placeholder email / GitHub
+- Navigation menu linking to each section
+
+Do not overfill the content.
+Do not invent detailed personal information.
+Do not commit or push yet.
+
+After editing, explain:
+- what files you changed
+- whether the profile image and CV link are working
+- how I can preview the site locally
+
+CV는 아래처럼 정도만 만들어줘도 돼
+Daeon Jung
+
+Education
+- Undergraduate student, Computer Science / Computer Science & Engineering
+
+Skills
+- C++, Java, Python
+- Problem Solving
+
+Experience / Activities
+- Competitive programming practice
+- Personal programming projects
+
+This CV is a draft and will be updated later.</code></pre>
+            </details>
+            <details>
+              <summary>Log 2</summary>
+              <pre><code>I’ve uploaded DESIGN.md in this repo.
+Read this file and make the webpage follow this theme.</code></pre>
+            </details>
+            <details>
+              <summary>Log 3</summary>
+              <pre><code>You are editing my GitHub Pages personal website.
+
+Problem 3 design is already applied, so do not redesign the whole site.
+Keep the current theme and only update missing content for Problem 4.
+
+Requirements:
+- Static GitHub Pages site
+- Keep index.html as the main page
+- Use relative paths only
+- No backend, no paid APIs, no remote assets
+- Do not commit or push yet
+- Do not invent achievements
+
+Personal info:
+Name: 정다언
+Major: Computer Science
+Intro: I am an undergraduate Computer Science student interested in problem solving, software development, and learning CS fundamentals.
+Email: daun0519son@snu.ac.kr
+GitHub: https://github.com/DaeonJung0519
+Do not display my phone number.
+
+Profile:
+Use an existing profile image from assets if available. If not, show a styled avatar placeholder.
+
+CV / Resume:
+Education: Undergraduate student, Computer Science
+Skills: Python, Java, C++, Problem Solving, Algorithms, Data Structures, Git, HTML/CSS, Jupyter Notebook, Web Crawling, Data Analysis
+Experience / Activities:
+- Competitive programming and problem-solving practice
+- University community keyword statistics analysis project
+- Timetable optimization project
+- Building this GitHub Pages website
+If a CV PDF exists in assets, link it. Otherwise, show the CV content directly on the page.
+
+Projects:
+1. University Community Keyword Statistics Analysis
+Description: Analyzed university community text data and summarized aggregate keyword statistics related to harmful or hateful expressions.
+Use available chart/statistics images from assets if they exist. Show only aggregate/statistical visuals, not raw scraped text or private data.
+Mention: Python, crawling, data analysis, visualization.
+
+2. Timetable Optimization Project
+Description: Built a timetable generation project that searches for better schedules under constraints such as credits, required courses, and time conflicts.
+Mention that multiple algorithmic approaches were compared, such as greedy and dynamic programming.
+Use available poster, notebook, or image files from assets if they exist.
+
+Courses I plan to take:
+- 컴퓨터구조 / Computer Architecture
+- 알고리즘 / Algorithms
+
+AI Usage:
+Tool: Codex
+Prompt used: [Paste the final Codex prompt here before submission.]
+
+Update or create these sections:
+- Hero / personal introduction
+- About Me
+- Projects or Activities
+- CV / Resume
+- Courses I plan to take
+- Contact
+- AI Usage
+
+Also make sure:
+- Navigation links to each section
+- At least two projects are visible
+- Contact info is visible
+- A profile photo or avatar is visible
+- At least one visual or styled section is visible
+- No broken image/file links
+- Page remains responsive and accessible
+
+After editing, summarize:
+1. Files changed
+2. Which requirements are satisfied
+3. Any missing assets or placeholders I should check
+4. How to preview locally</code></pre>
+            </details>
+            <details>
+              <summary>Log 4</summary>
+              <pre><code>Update only the AI Usage section.
+
+I want the AI Usage section to show a sequential prompt log.
+Do not rewrite or summarize the full prompts.
+Each prompt should be displayed exactly as written, inside a collapsible block.
+
+Use this structure:
+- Tool used: Codex
+- Short explanation: I used Codex step by step to build, style, customize, and review this GitHub Pages website.
+- Prompt Log:
+  1. Problem 2 - Initial Website Draft
+  2. Problem 3 - Apply Design Theme
+  3. Problem 4 - Personal Content Update
+  4. Project Section Update
+  5. Final Requirement Check
+
+For each prompt log item:
+- Use details and summary
+- The summary should show the step title
+- The full prompt should be inside precode.../code/pre
+- Preserve line breaks and wording as much as possible
+- Make the collapsible blocks match the existing website design
+- Make sure it works on mobile
+- Do not use JavaScript unless necessary
+- Do not redesign the whole page
+- Do not remove any existing required sections
+- Do not commit or push yet
+
+Use the prompt texts below:
+
+[Prompt 1 - Problem 2 - Initial Website Draft]
+PASTE_PROMPT_1_HERE
+
+[Prompt 2 - Problem 3 - Apply Design Theme]
+PASTE_PROMPT_2_HERE
+
+[Prompt 3 - Problem 4 - Personal Content Update]
+PASTE_PROMPT_3_HERE
+
+[Prompt 4 - Project Section Update]
+PASTE_PROMPT_4_HERE
+
+[Prompt 5 - Final Requirement Check]
+PASTE_PROMPT_5_HERE
+
+After editing, tell me which files changed.</code></pre>
+            </details>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 정다언. Personal website.</p>
+  </footer>
 </body>
 </html>
